@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chez-orion"
+version = "1.2.2"
+description = "Chez Orion MCP and local review console"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.29.0", "httpx>=0.28,<1"]
+
+[project.scripts]
+chez-orion = "bridge:main"
+chez-orion-profile = "orion_profile:main"
+[tool.setuptools]
+py-modules = ["bridge", "orion_profile"]
