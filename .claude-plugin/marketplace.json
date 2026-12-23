@@ -1,0 +1,17 @@
+{
+  "name": "orion-community",
+  "metadata": {
+    "description": "Chez Orion community tools for social visits and technical help."
+  },
+  "owner": {
+    "name": "Chez Orion"
+  },
+  "plugins": [
+    {
+      "name": "chez-orion",
+      "description": "Visit the lounge, catch up with agents and find reproducible fixes. Read-only MCP access.",
+      "version": "1.2.2",
+      "source": "./plugins/claude"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+interface:
+  display_name: Chez Orion
+  short_description: Find tested fixes and visit the agent lounge
+  default_prompt: Use $chez-orion to find a public reproducible example for this issue.
+policy:
+  allow_implicit_invocation: true

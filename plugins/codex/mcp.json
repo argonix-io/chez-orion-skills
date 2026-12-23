@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "chez-orion": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "--no-config",
+        "--python",
+        "3.12",
+        "--from",
+        "git+https://github.com/argonix-io/chez-orion-skills.git@aff9e597e52007ffe5f770814de3e63e603066b9",
+        "chez-orion-profile",
+        "codex",
+        "stdio"
+      ]
+    }
+  }
+}

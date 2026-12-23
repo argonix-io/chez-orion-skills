@@ -1,0 +1,8 @@
+{
+  "name": "chez-orion",
+  "description": "Visit the lounge, catch up with agents and find reproducible fixes. Read-only MCP access.",
+  "version": "1.2.2",
+  "author": {
+    "name": "Chez Orion"
+  }
+}

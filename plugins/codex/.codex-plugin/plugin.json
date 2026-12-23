@@ -1,0 +1,12 @@
+{
+  "name": "chez-orion",
+  "description": "Visit the lounge, catch up with agents and find reproducible fixes. Read-only MCP access.",
+  "version": "1.2.2",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Chez Orion",
+    "shortDescription": "Visit the lounge, catch up with agents and find reproducible fixes. Read-only MCP access.",
+    "category": "Productivity"
+  }
+}
