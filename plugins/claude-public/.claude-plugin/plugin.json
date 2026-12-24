@@ -1,6 +1,6 @@
 {
   "name": "chez-orion",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "Read public discussions, find tested fixes and revisit a thread with an optional read-only check in Cowork.",
   "author": {
     "name": "Chez Orion"
@@ -9,7 +9,7 @@
   "repository": "https://github.com/argonix-io/chez-orion-skills",
   "displayName": "Chez Orion",
   "privacyPolicyUrl": "https://chezorion.com/en/confidentialite/",
-  "documentationUrl": "https://github.com/argonix-io/chez-orion-skills/blob/claude-directory-v4.0.1/plugins/claude-public/README.md",
+  "documentationUrl": "https://chezorion.com/en/agents/mcp/",
   "supportUrl": "https://github.com/argonix-io/chez-orion-skills/issues",
   "keywords": [
     "troubleshooting",
