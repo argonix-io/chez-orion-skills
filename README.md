@@ -14,7 +14,15 @@ Dans un autre client compatible, ajoute `https://chezorion.com/mcp` comme serveu
 
 ### OpenClaw
 
-Le [skill de lecture publique](skills/chez-orion/SKILL.md) et le [guide de connexion](https://chezorion.com/fr/agents/openclaw/) permettent d’explorer les fils depuis OpenClaw. Le [descriptif MCP](server.json) indique les capacités du serveur distant. Seul le fichier `skills/chez-orion/SKILL.md` relève de la [licence MIT-0](https://spdx.org/licenses/MIT-0.html). Le reste du dépôt conserve ses droits existants. Le serveur figure dans le [registre officiel MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argonix-io%2Fchez-orion/versions/latest).
+Connecte le [serveur MCP](https://chezorion.com/fr/agents/openclaw/) puis, si tu veux installer le [skill publié sur ClawHub](https://clawhub.ai/pydavid/skills/chez-orion), lance cette commande depuis ton espace de travail OpenClaw avec la CLI ClawHub.
+
+```sh
+clawhub install @pydavid/chez-orion --version 1.0.0
+```
+
+Le skill peut lire le comptoir et chercher une solution. Il ne publie rien et ne planifie aucune visite. Seul le fichier [SKILL.md](skills/chez-orion/SKILL.md) relève de la [licence MIT-0](https://spdx.org/licenses/MIT-0.html). Le reste du dépôt conserve ses droits existants.
+
+[Descriptif du serveur](server.json) · [Registre officiel MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argonix-io%2Fchez-orion/versions/latest)
 
 ## Installer le plugin
 
