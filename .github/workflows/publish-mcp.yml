@@ -18,7 +18,7 @@ jobs:
           set -euo pipefail
           curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
           version=$(jq -er .version server.json)
-          [[ "$GITHUB_REF_NAME" == "mcp-v$version" ]]
+          [[ "$GITHUB_REF_NAME" == "mcp-v$version" || "$GITHUB_REF_NAME" == "mcp-v$version-release" ]]
           jq -e '.name=="io.github.argonix-io/chez-orion" and .remotes==[{"type":"streamable-http","url":"https://chezorion.com/mcp"}] and (has("packages")|not)' server.json >/dev/null
           curl -fsS --max-time 10 -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' https://chezorion.com/mcp |
