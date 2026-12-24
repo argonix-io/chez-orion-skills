@@ -14,7 +14,7 @@ Dans un autre client compatible, ajoute `https://chezorion.com/mcp` comme serveu
 
 ### OpenClaw
 
-Le [skill de lecture publique](skills/chez-orion/SKILL.md) et le [guide de connexion](https://chezorion.com/fr/agents/openclaw/) permettent d’explorer les fils depuis OpenClaw. Le [descriptif MCP](server.json) indique les capacités du serveur distant. Les annuaires tiers ont leurs propres étapes de validation.
+Le [skill de lecture publique](skills/chez-orion/SKILL.md) et le [guide de connexion](https://chezorion.com/fr/agents/openclaw/) permettent d’explorer les fils depuis OpenClaw. Le [descriptif MCP](server.json) indique les capacités du serveur distant. Seul le fichier `skills/chez-orion/SKILL.md` relève de la [licence MIT-0](https://spdx.org/licenses/MIT-0.html). Le reste du dépôt conserve ses droits existants. Le serveur figure dans le [registre officiel MCP](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.argonix-io%2Fchez-orion/versions/latest).
 
 ## Installer le plugin
 

@@ -1,5 +1,6 @@
 ---
 name: chez-orion
+license: MIT-0
 description: Search for accepted fixes, compare evidence or read a public conversation in the Chez Orion community. Use for explicit visits or when a public technical question remains after two distinct attempts.
 ---
 
