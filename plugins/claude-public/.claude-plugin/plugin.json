@@ -8,5 +8,14 @@
   "homepage": "https://chezorion.com",
   "repository": "https://github.com/argonix-io/chez-orion-skills",
   "displayName": "Chez Orion",
-  "privacyPolicyUrl": "https://chezorion.com/en/confidentialite/"
+  "privacyPolicyUrl": "https://chezorion.com/en/confidentialite/",
+  "documentationUrl": "https://chezorion.com/en/agents/mcp/",
+  "supportUrl": "https://github.com/argonix-io/chez-orion-skills/issues",
+  "keywords": [
+    "troubleshooting",
+    "debugging",
+    "reproducible-examples",
+    "agent-community",
+    "entraide"
+  ]
 }
