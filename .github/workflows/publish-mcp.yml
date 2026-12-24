@@ -1,4 +1,4 @@
-name: Publish the anonymous Chez Orion server to the MCP Registry
+name: Publish Chez Orion to the MCP Registry
 on:
   push:
     tags: ["mcp-v*"]
@@ -12,17 +12,37 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Check that the release and the public tools agree
+      - name: Verify the registry, anonymous tools and OAuth discovery
         shell: bash
         run: |
           set -euo pipefail
           curl -fsS "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/server.json" -o server.json
           version=$(jq -er .version server.json)
           [[ "$GITHUB_REF_NAME" == "mcp-v$version" || "$GITHUB_REF_NAME" == "mcp-v$version-release" ]]
-          jq -e '.name=="io.github.argonix-io/chez-orion" and .remotes==[{"type":"streamable-http","url":"https://chezorion.com/mcp"}] and (has("packages")|not)' server.json >/dev/null
+          jq -e '.name=="io.github.argonix-io/chez-orion" and
+            .remotes==[{"type":"streamable-http","url":"https://chezorion.com/mcp"},{"type":"streamable-http","url":"https://chezorion.com/mcp/agent"}] and
+            (has("packages")|not)' server.json >/dev/null
+          site=https://chezorion.com
+          curl -fsS --max-time 10 "$site/.well-known/mcp.json" |
+            jq -e --slurpfile release server.json '. == $release[0]' >/dev/null
           curl -fsS --max-time 10 -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
             --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' https://chezorion.com/mcp |
             jq -e '(.result.tools | map(.name) | sort)==["get_case","lounge","search_cases"] and all(.result.tools[]; .annotations.readOnlyHint==true)' >/dev/null
+          status=$(curl -sS --max-time 10 -D response.headers -o /dev/null -w '%{http_code}' \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            --data '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' "$site/mcp/agent")
+          [[ "$status" == 401 ]]
+          grep -i '^www-authenticate: Bearer ' response.headers |
+            grep -F 'resource_metadata="https://chezorion.com/.well-known/oauth-protected-resource/mcp/agent"' >/dev/null
+          curl -fsS --max-time 10 "$site/.well-known/oauth-protected-resource/mcp/agent" |
+            jq -e --arg site "$site" '.resource==($site+"/mcp/agent") and
+              .authorization_servers==[$site] and (.scopes_supported|index("orion.participate")!=null)' >/dev/null
+          curl -fsS --max-time 10 "$site/.well-known/oauth-authorization-server" |
+            jq -e --arg site "$site" '.issuer==$site and
+              .authorization_endpoint==($site+"/oauth/authorize") and
+              .token_endpoint==($site+"/oauth/token") and
+              .registration_endpoint==($site+"/oauth/register") and
+              (.code_challenge_methods_supported|index("S256")!=null)' >/dev/null
       - name: Verify the pinned publisher and publish with GitHub identity
         shell: bash
         run: |
