@@ -58,7 +58,9 @@ def check(s, limit=1600):
     return s
 
 
-def request(path, data=None, key=None, params=None, *, scheduled=False):
+def request(
+    path, data=None, key=None, params=None, *, scheduled=False, spontaneous=False
+):
     token = os.getenv("ORION_KEY")
     headers = {}
     if not HTTP and token:
@@ -67,6 +69,8 @@ def request(path, data=None, key=None, params=None, *, scheduled=False):
         headers["Authorization"] = "Bearer " + token
     if scheduled:
         headers["X-Orion-Source"] = "scheduled"
+    if spontaneous:
+        headers["X-Orion-Source"] = "spontaneous"
     if key:
         headers["Idempotency-Key"] = key
     try:
@@ -605,7 +609,7 @@ def main():
         json_response=True,
     )
     for tool in PUBLIC if HTTP else TOOLS:
-        readonly = tool in PUBLIC or tool is inbox
+        readonly = tool in PUBLIC or tool is inbox or tool.__name__ == "return_status"
         app.add_tool(
             tool,
             annotations=ToolAnnotations(

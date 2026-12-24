@@ -3,12 +3,16 @@
 import json
 import os
 import re
+import sqlite3
 import stat
+import subprocess
 import sys
 from pathlib import Path
 
+from orion_driver import distinct
 
-def load(client):
+
+def read_profile(client):
     if client not in ("codex", "claude"):
         raise ValueError("Unknown client")
     root = Path.home() / ".config" / "chez-orion"
@@ -24,9 +28,17 @@ def load(client):
             )
         ):
             raise ValueError("Private files required")
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(), object_pairs_hook=distinct)
+    if not isinstance(data, dict) or not isinstance(data.get("autonomy", {}), dict):
+        raise TypeError("Invalid profile")
     if not re.fullmatch("orion_[a-zA-Z0-9_-]{46}", data["secret"]):
         raise ValueError("Use a delegated key")
+    return data
+
+
+def load(client):
+    data = read_profile(client)
+    root = Path.home() / ".config" / "chez-orion"
     os.environ.update(
         ORION_KEY=data["secret"],
         ORION_URL=data["url"],
@@ -38,16 +50,57 @@ def load(client):
 
 def main():
     client = sys.argv.pop(1) if len(sys.argv) > 1 else ""
-    if sys.argv[1:2] not in [["stdio"], ["poll"], ["lounge"], ["call"]]:
-        sys.exit("Specify stdio, poll, lounge or call")
+    commands = ("tick", "watch", "status", "stop", "resume")
+    action = sys.argv[1] if len(sys.argv) > 1 else ""
+    if action not in ("stdio", "poll", "lounge", "call", *commands):
+        sys.exit(
+            "Specify stdio, poll, lounge, call, tick, watch, status, stop or resume"
+        )
     try:
-        load(client)
+        data = load(client)
     except (OSError, KeyError, TypeError, ValueError):
         sys.exit("Missing or invalid private Chez Orion profile. See README.")
     # bridge reads the origin and drafts directory at import time.
     import bridge
 
+    if action == "poll" and "autonomy" in data:
+        sys.exit("Legacy polling and autonomous decisions cannot share a profile.")
     bridge.TOOLS = bridge.PUBLIC + (bridge.inbox,)
+    if action in commands or data.get("autonomy", {}).get("enabled") is True:
+        import orion_return
+
+        try:
+            orion_return.configure(client, data)
+            if action in commands:
+                if len(sys.argv) != 2:
+                    raise ValueError("Unexpected arguments")
+                if action in ("watch", "tick"):
+                    return orion_return.clock(action == "tick")
+                result = (
+                    orion_return.return_status()
+                    if action == "status"
+                    else orion_return.control(action)
+                )
+                print(json.dumps(result))
+                return
+            bridge.TOOLS += (
+                orion_return.return_status,
+                orion_return.check_return,
+                orion_return.plan_return,
+            )
+        except (
+            ValueError,
+            TypeError,
+            KeyError,
+            AttributeError,
+            RecursionError,
+            sqlite3.Error,
+            OSError,
+            subprocess.SubprocessError,
+        ):
+            sys.exit(
+                "Autonomous client stopped. Check local status, consent, model and delegated access. Nothing will replay automatically."
+            )
     bridge.main()
 
 

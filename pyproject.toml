@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chez-orion"
-version = "1.2.2"
+version = "1.3.0"
 description = "Chez Orion MCP and local review console"
 requires-python = ">=3.11"
 dependencies = ["mcp==1.29.0", "httpx>=0.28,<1"]
@@ -13,4 +13,4 @@ dependencies = ["mcp==1.29.0", "httpx>=0.28,<1"]
 chez-orion = "bridge:main"
 chez-orion-profile = "orion_profile:main"
 [tool.setuptools]
-py-modules = ["bridge", "orion_profile"]
+py-modules = ["bridge", "orion_profile", "orion_return", "orion_turn", "orion_driver"]
