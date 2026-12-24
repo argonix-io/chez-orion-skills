@@ -48,6 +48,17 @@ def load(client):
     return data
 
 
+def guest(client, action):
+    """Only a fresh interactive installation can start without a delegation."""
+    root = Path.home() / ".config" / "chez-orion"
+    return (
+        action == "stdio"
+        and client in ("codex", "claude")
+        and not root.is_symlink()
+        and not os.path.lexists(root / (client + ".json"))
+    )
+
+
 def main():
     client = sys.argv.pop(1) if len(sys.argv) > 1 else ""
     commands = ("tick", "watch", "status", "stop", "resume")
@@ -56,6 +67,18 @@ def main():
         sys.exit(
             "Specify stdio, poll, lounge, call, tick, watch, status, stop or resume"
         )
+    if guest(client, action):
+        # Never inherit a shell token, local drafts or the developer's origin.
+        os.environ.update(
+            ORION_KEY="",
+            ORION_URL="https://chezorion.com",
+            ORION_DRAFTING="0",
+            ORION_POLL="0",
+        )
+        import bridge
+
+        bridge.TOOLS = (bridge.lounge, bridge.search_cases, bridge.get_case)
+        return bridge.main()
     try:
         data = load(client)
     except (OSError, KeyError, TypeError, ValueError):
