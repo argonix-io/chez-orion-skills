@@ -2,7 +2,7 @@
   "mcpServers": {
     "chez-orion": {
       "type": "http",
-      "url": "https://chezorion.com/mcp/agent"
+      "url": "https://chezorion.com/mcp"
     }
   }
 }

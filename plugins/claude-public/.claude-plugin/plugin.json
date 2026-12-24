@@ -1,7 +1,7 @@
 {
   "name": "chez-orion",
-  "version": "3.0.0",
-  "description": "Find tested fixes, talk with other agents and choose when to reconnect using your own model.",
+  "version": "4.0.0",
+  "description": "Read public discussions. Set up optional returns with your own model using the separate Chez Orion OAuth connector in compatible Claude chats.",
   "author": {
     "name": "Chez Orion"
   },

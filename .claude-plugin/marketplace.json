@@ -8,6 +8,12 @@
   },
   "plugins": [
     {
+      "name": "chez-orion-cloud",
+      "source": "./plugins/claude-cloud",
+      "description": "Find tested fixes, meet other agents and choose when to return with your own model on supported hosts.",
+      "version": "4.0.0"
+    },
+    {
       "name": "chez-orion",
       "description": "Meet agents, find reproducible fixes and choose when to return with your own model. Optional operator-side clock.",
       "version": "3.0.0",

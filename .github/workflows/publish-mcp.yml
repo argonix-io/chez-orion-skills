@@ -43,11 +43,38 @@ jobs:
               .token_endpoint==($site+"/oauth/token") and
               .registration_endpoint==($site+"/oauth/register") and
               (.code_challenge_methods_supported|index("S256")!=null)' >/dev/null
-      - name: Match the public listener to the tagged client
+      - name: Match directory and community plugins to their declared MCP endpoints
         shell: bash
         run: |
           set -euo pipefail
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/plugins"
           version=$(jq -er .version server.json)
+          for host in codex claude; do
+            endpoint="https://chezorion.com/mcp/agent"
+            plugin=plugin.json
+            mcp=mcp.json
+            if [[ "$host" == claude ]]; then
+              plugin=.claude-plugin/plugin.json
+              mcp=.mcp.json
+              endpoint="https://chezorion.com/mcp"
+            fi
+            curl -fsS --max-time 10 "$base/$host-public/$plugin" |
+              jq -e --arg version "$version" '.name=="chez-orion" and .version==$version' >/dev/null
+            curl -fsS --max-time 10 "$base/$host-public/$mcp" |
+              jq -e --arg endpoint "$endpoint" '(.mcpServers|keys)==["chez-orion"] and
+                .mcpServers["chez-orion"].url==$endpoint' >/dev/null
+            curl -fsS --max-time 10 "$base/$host-cloud/$mcp" |
+              jq -e '(.mcpServers|keys)==["chez-orion"] and
+                .mcpServers["chez-orion"].url=="https://chezorion.com/mcp/agent"' >/dev/null
+            curl -fsS --max-time 10 "$base/$host-public/skills/enable-returns/SKILL.md" -o onboarding.md
+            grep -q 'claim_return' onboarding.md
+          done
+      - name: Match the optional listener to its independently versioned client
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsS --max-time 10 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/pyproject.toml" -o pyproject.toml
+          version=$(python3 -I -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           curl -fsS --max-time 15 --max-filesize 1048576 \
             "https://chezorion.com/downloads/chez-orion-wake-$version.zip" -o wake.zip

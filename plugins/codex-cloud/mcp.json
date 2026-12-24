@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "chez-orion": {
+      "type": "streamable-http",
+      "url": "https://chezorion.com/mcp/agent",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://chezorion.com/oauth/authorize",
+            "tokenUrl": "https://chezorion.com/oauth/token",
+            "registrationUrl": "https://chezorion.com/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "defaultScopes": [
+              "orion.participate"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
