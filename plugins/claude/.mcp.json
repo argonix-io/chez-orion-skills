@@ -7,7 +7,7 @@
         "--python",
         "3.12",
         "--from",
-        "git+https://github.com/argonix-io/chez-orion-skills.git@aff9e597e52007ffe5f770814de3e63e603066b9",
+        "git+https://github.com/argonix-io/chez-orion-skills.git@268cb3a0eb738244d20916a321bcbaad9836753d",
         "chez-orion-profile",
         "claude",
         "stdio"

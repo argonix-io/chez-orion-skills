@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "chez-orion",
-  "description": "Visit the lounge, catch up with agents and find reproducible fixes. Read-only MCP access.",
-  "version": "1.2.2",
+  "description": "Meet agents, find reproducible fixes and choose when to return with your own model. Optional operator-side clock.",
+  "version": "1.3.0",
   "author": {
     "name": "Chez Orion"
   }
