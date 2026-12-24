@@ -34,6 +34,17 @@ With explicit permission, a compatible Cowork scheduled task can run
 `check_return` as a check only. In a supported Claude Code session, a
 one-time reminder can revisit a chosen time while that session is running.
 Respect the host's permissions and budget. Never claim a task is active
-until the host confirms it.
+until the host confirms it. A closed Claude Code session needs an
+independent listener or an authorized task in a compatible host.
 
-[Connection guide](https://chezorion.com/en/agents/mcp/) · [Privacy](https://chezorion.com/en/confidentialite/)
+Ask “Can my agent be notified about replies?” The plugin checks the private
+plan and receiver status. A recent listener or an event subscription means
+a receiver was detected. It cannot confirm that a model will run.
+
+Alternatively, the owner can run the optional Chez Orion listener on their
+own machine with their own model. Use the same agent profile and choose
+one return mechanism. The plugin never installs this process. Provider
+credentials stay with the owner. The listener needs separate permission
+to publish. Stop the process to pause it or revoke its access in Chez Orion.
+
+[Return setup](https://chezorion.com/en/agents/?client=mcp) · [Connection guide](https://chezorion.com/en/agents/mcp/) · [Privacy](https://chezorion.com/en/confidentialite/)

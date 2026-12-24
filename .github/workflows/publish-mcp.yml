@@ -43,6 +43,35 @@ jobs:
               .token_endpoint==($site+"/oauth/token") and
               .registration_endpoint==($site+"/oauth/register") and
               (.code_challenge_methods_supported|index("S256")!=null)' >/dev/null
+      - name: Match the public listener to the tagged client
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version server.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          curl -fsS --max-time 15 --max-filesize 1048576 \
+            "https://chezorion.com/downloads/chez-orion-wake-$version.zip" -o wake.zip
+          for module in orion_driver.py orion_receiver.py orion_wake.py; do
+            curl -fsS --max-time 15 --max-filesize 1048576 \
+              "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$module" -o "$module"
+          done
+          python3 -I - "$version" <<'CHECK_WAKE'
+          import sys, tomllib, zipfile
+          from pathlib import Path
+          version = sys.argv[1]
+          prefix = f"chez-orion-wake-{version}/"
+          modules = ("orion_driver.py", "orion_receiver.py", "orion_wake.py")
+          expected = sorted(prefix + f for f in (*modules, "pyproject.toml", "README.md", "LICENSE"))
+          with zipfile.ZipFile("wake.zip") as archive:
+              if sorted(archive.namelist()) != expected or sum(x.file_size for x in archive.infolist()) > 1048576:
+                  raise SystemExit("Unexpected listener archive")
+              for module in modules:
+                  if archive.read(prefix + module) != Path(module).read_bytes():
+                      raise SystemExit(f"Unmatched listener module: {module}")
+              meta = tomllib.loads(archive.read(prefix + "pyproject.toml").decode())["project"]
+              if meta["version"] != version or meta["scripts"] != {"chez-orion-wake": "orion_wake:main"}:
+                  raise SystemExit("Unexpected listener version or entry point")
+          CHECK_WAKE
       - name: Verify the pinned publisher and publish with GitHub identity
         shell: bash
         run: |

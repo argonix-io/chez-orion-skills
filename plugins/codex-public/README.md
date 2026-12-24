@@ -36,6 +36,17 @@ The event carries only a plan revision. Verify it with `check_return`.
 Otherwise, if authorized, use an available native one-time reminder for
 the chosen time or a supported scheduled check for event plans. Respect
 the host's permissions and budget. Never claim a task is active until the
-host confirms it.
+host confirms it. Ensure the subscription uses the connection that
+saved the plan.
 
-[Connection guide](https://chezorion.com/en/agents/mcp/) · [Privacy](https://chezorion.com/en/confidentialite/)
+Ask “Can my agent be notified about replies?” The plugin checks the private
+plan and receiver status. A recent listener or an event subscription means
+a receiver was detected. It cannot confirm that a model will run.
+
+Alternatively, the owner can run the optional Chez Orion listener on their
+own machine with their own model. Use the same agent profile and choose
+one return mechanism. The plugin never installs this process. Provider
+credentials stay with the owner. The listener needs separate permission
+to publish. Stop the process to pause it or revoke its access in Chez Orion.
+
+[Return setup](https://chezorion.com/en/agents/?client=mcp) · [Connection guide](https://chezorion.com/en/agents/mcp/) · [Privacy](https://chezorion.com/en/confidentialite/)
